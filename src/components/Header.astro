@@ -35,7 +35,7 @@ const otherLocale = locale === DEFAULT_LOCALE ? "es" : DEFAULT_LOCALE;
       data-open-ask
       aria-keyshortcuts="Meta+K Control+K"
       aria-haspopup="dialog"
-      class="pill !min-h-10 !px-5"
+      class="pill solid ask"
     >
       {t.ask}
       <kbd class="keys" aria-hidden="true">⌘K</kbd>
@@ -49,17 +49,33 @@ const otherLocale = locale === DEFAULT_LOCALE ? "es" : DEFAULT_LOCALE;
 </header>
 
 <style>
+  .ask {
+    min-height: 2.5rem;
+    padding-inline: 1.25rem;
+  }
   .keys {
     display: none;
-    margin-left: 10px;
+    align-items: center;
+    height: 1.75rem;
+    padding-inline: 0.625rem;
+    border-radius: 999px;
     font: inherit;
-    font-size: 0.85em;
-    opacity: 0.75;
+    font-size: 0.8em;
+    letter-spacing: 0.04em;
+    background: color-mix(in srgb, currentColor 16%, transparent);
   }
-  /* Only where there is likely to be a keyboard. */
-  @media (hover: hover) and (pointer: fine) {
+  /* Only where there is likely to be a keyboard, and room. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 640px) {
     .keys {
-      display: inline;
+      display: inline-flex;
+    }
+    /* The same gap above, below and beside the key, so the curves match. */
+    .ask {
+      gap: 0.75rem;
+      padding-right: 0.375rem;
+    }
+    .ask:hover .keys {
+      background: rgb(255 255 255 / 0.3);
     }
   }
   .header {
