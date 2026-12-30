@@ -1,0 +1,47 @@
+---
+const { translations } = Astro.locals;
+const t = translations.work;
+---
+
+<section id="work" class="page py-section">
+  <h2 class="title rise">{t.title}</h2>
+  <ul class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3">
+    {
+      t.items.map(({ id, company, years, title, body, link }) => (
+        <li class="card rise">
+          <p>
+            {company} <span class="block text-muted">{years}</span>
+          </p>
+          <h3 class="mt-12 font-display text-[1.75rem] lg:mt-24 leading-[1.15] tracking-[-0.015em]">
+            {title}
+          </h3>
+          <p class="mb-3 mt-4 max-w-[30em] text-muted">{body}</p>
+          <a href={`#${id}`} class="link underlined mt-auto self-start">
+            {link}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.4vw, 32px) 18px;
+    background: var(--panel);
+    border-radius: 20px;
+  }
+
+  /* Side by side, the columns arrive one after another. */
+  @media (min-width: 1024px) {
+    li:nth-child(2) {
+      --late: 10%;
+    }
+    li:nth-child(3) {
+      --late: 20%;
+    }
+  }
+</style>

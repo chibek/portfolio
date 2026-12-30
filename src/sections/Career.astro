@@ -1,0 +1,81 @@
+---
+import Job from "@components/Job.astro";
+import { JOBS, PLACES } from "@lib/career";
+
+const { translations } = Astro.locals;
+const t = translations.career;
+---
+
+<section id="career" aria-labelledby="career-title" class="page pt-section">
+  <h2 id="career-title" class="title rise max-w-[13em]">{t.title}</h2>
+  {
+    PLACES.map((place) => {
+      const { name, years, body } = t.places[place];
+      return (
+        <section id={place} aria-labelledby={`${place}-title`} class="chapter">
+          <div class="place">
+            <h3 id={`${place}-title`} class="place-name font-display">
+              {name}
+            </h3>
+            <p class="mt-4">{years}</p>
+            <p class="mt-1 max-w-[24em] text-muted">{body}</p>
+          </div>
+          <ol class="jobs">
+            {JOBS.filter((job) => job.place === place).map((job) => (
+              <Job job={job} />
+            ))}
+          </ol>
+        </section>
+      );
+    })
+  }
+</section>
+
+<style>
+  .chapter {
+    display: grid;
+    gap: 36px;
+    padding-top: clamp(72px, 12vw, 176px);
+    /* Lands with the place at the top, not on the space above it. */
+    scroll-margin-top: calc(-1 * clamp(72px, 12vw, 176px) + 24px);
+  }
+  .place-name {
+    margin-left: -0.05em;
+    font-size: clamp(min(4rem, 20vw), 9.6vw, 8.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .jobs {
+    min-width: 0;
+    padding-inline: clamp(20px, 2.4vw, 32px);
+    background: var(--panel);
+    border-radius: 20px;
+  }
+  /* The place stays in view while its jobs go by. */
+  @media (min-width: 1024px) {
+    .chapter {
+      grid-template-columns: 6fr 6fr;
+      gap: 48px;
+    }
+    .place {
+      position: sticky;
+      top: 88px;
+      align-self: start;
+    }
+  }
+</style>
+
+<script>
+  // A link to a job should land on the whole story, not on a closed row.
+  function openTarget() {
+    const id = window.location.hash.slice(1);
+    const details =
+      id &&
+      document
+        .getElementById(id)
+        ?.querySelector<HTMLDetailsElement>(":scope > details");
+    if (details) details.open = true;
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+</script>

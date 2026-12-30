@@ -1,0 +1,163 @@
+---
+import { formatMonth, type JOBS } from "@lib/career";
+
+interface Props {
+  job: (typeof JOBS)[number];
+}
+
+const { job } = Astro.props;
+const { translations, locale } = Astro.locals;
+const t = translations.career;
+const { role, summary, points } = t.jobs[job.id];
+---
+
+<li id={job.id} class="job">
+  <details open={!job.end}>
+    <summary>
+      <h4 class="company font-display">{job.company}</h4>
+      <p class="dates">
+        <time datetime={job.start}>{formatMonth(job.start, locale)}</time>
+        {" – "}
+        {
+          job.end ? (
+            <time datetime={job.end}>{formatMonth(job.end, locale)}</time>
+          ) : (
+            t.present
+          )
+        }
+      </p>
+      <p class="role">{role}</p>
+      <p class="summary">{summary}</p>
+      <span class="toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="more">
+      <ul class="grid gap-2.5 text-muted">
+        {points.map((point) => <li>{point}</li>)}
+      </ul>
+      <p class="mt-5">{job.tech.join(", ")}</p>
+      <a href={job.link} class="link underlined mt-1"
+        >{t.visit.replace("{company}", job.company)}</a
+      >
+    </div>
+  </details>
+</li>
+
+<style>
+  .job {
+    position: relative;
+    padding-top: 1px;
+  }
+  .job:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--line);
+    transform-origin: 0 0;
+  }
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 20px;
+    padding: 28px 0 32px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .company {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .role,
+  .dates {
+    color: var(--muted);
+  }
+  .dates {
+    grid-row: 3;
+  }
+  .summary {
+    grid-column: 1 / -1;
+    max-width: 34em;
+    margin-top: 14px;
+  }
+  .toggle {
+    position: relative;
+    grid-area: 1 / 2;
+    align-self: center;
+    width: 15px;
+    height: 15px;
+  }
+  .toggle::before,
+  .toggle::after {
+    content: "";
+    position: absolute;
+    inset: 7px 0;
+    background: currentColor;
+    transition: transform 220ms var(--ease-out);
+  }
+  .toggle::after {
+    transform: rotate(90deg);
+  }
+  details[open] .toggle::after {
+    transform: none;
+  }
+  .more {
+    max-width: 38em;
+    padding-bottom: 36px;
+  }
+
+  @media (min-width: 640px) {
+    summary {
+      grid-template-columns: minmax(0, 1fr) auto 15px;
+    }
+    .company {
+      grid-area: 1 / 1;
+    }
+    .dates {
+      grid-area: 1 / 2;
+      align-self: center;
+    }
+    .toggle {
+      grid-area: 1 / 3;
+    }
+    .more {
+      padding-right: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .job {
+        view-timeline: --job;
+      }
+      .job:not(:first-child)::before {
+        animation: rule auto linear both;
+        animation-timeline: --job;
+        animation-range: cover 0% cover 28%;
+      }
+      @keyframes rule {
+        from {
+          transform: scaleX(0);
+        }
+      }
+    }
+    @supports (interpolate-size: allow-keywords) {
+      details {
+        interpolate-size: allow-keywords;
+      }
+      details::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+          height 260ms var(--ease-out),
+          content-visibility 260ms allow-discrete;
+      }
+      details[open]::details-content {
+        height: auto;
+      }
+    }
+  }
+</style>

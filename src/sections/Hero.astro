@@ -1,113 +1,145 @@
 ---
-import { Icon } from "astro-icon/components";
-import { type Icon as IconProps } from "virtual:astro-icon";
-
-export interface SocialData {
-  href: string;
-  iconKey: IconProps;
-  i18nKey: string;
-  size?: number;
-}
-
-const socials = [
-  {
-    href: "https://www.linkedin.com/in/sergio-bele%C3%B1a-boix-067158126/",
-    i18nKey: "LinkedIn",
-    iconKey: "lucide:linkedin",
-  },
-  {
-    href: "https://github.com/chibek",
-    i18nKey: "Github",
-    iconKey: "lucide:github",
-  },
-] as const satisfies SocialData[];
+import Tilde from "@components/Tilde.astro";
 
 const { translations } = Astro.locals;
-const t = translations.sections.hero;
+const t = translations.hero;
+const words = t.statement.split(" ");
 ---
 
-<section>
-  <div data-sal="slide-up" data-sal-easing="ease-out-back" class="relative">
-    <div class="font-neutralFace ~text-3xl/4xl">
-      <h1 class="max-w-4xl" set:html={t.headline} />
+<section class="hero page">
+  <div class="intro">
+    <p class="lead font-display">{t.lead}</p>
+    <div>
+      <p class="max-w-[22em] text-lg text-muted">{t.role}</p>
+      <a href="#contact" class="pill solid mt-6">{translations.nav.contact}</a>
     </div>
+  </div>
 
-    <p
-      class="my-6 text-muted-foreground ~text-base/lg"
-      set:html={t.description}
-    />
-  </div>
-  <div class="flex gap-4 items-center sm:justify-end">
-    <div class="flex gap-2 w-full justify-between sm:justify-end">
-      {
-        socials.map(({ href, i18nKey, iconKey }) => (
-          <a
-            href={href}
-            target="_blank"
-            class:list={[
-              "rounded-lg text-foreground/80 transition duration-200 w-full md:w-auto flex items-center justify-center",
-              "hover:bg-accent",
-            ]}
-            data-tippy-content={i18nKey}
-            data-tippy-placement="bottom"
-          >
-            <Icon
-              name={iconKey}
-              class="box-content size-6 p-2 text-current sm:size-7 md:size-8"
-            />
-            <span class="sr-only">{i18nKey}</span>
-          </a>
-        ))
-      }
-      <button
-        id="email"
-        class:list={[
-          "rounded-lg text-foreground/80 transition duration-200 w-full md:w-auto flex items-center justify-center",
-          "hover:bg-accent",
-        ]}
-        data-tippy-content={t.copied}
-        data-tippy-placement="bottom"
-        data-tippy-trigger="click"
+  <h1 class="name font-display">
+    <span class="sr-only">Sergio Beleña</span>
+    <span aria-hidden="true">
+      <span class="word">Sergio</span>
+      <span class="word"
+        >Bele<span class="relative">n<Tilde data-slot class="slot" /></span
+        >a</span
       >
-        <Icon
-          name="lucide:mail"
-          class="box-content size-6 p-2 text-current sm:size-7 md:size-8"
-        />
-        <span class="sr-only">sergi.bele@hotmail.com</span>
-      </button>
-    </div>
-  </div>
+    </span>
+  </h1>
 </section>
 
-<script>
-  import confetti from "canvas-confetti";
-  import sal from "sal.js";
-
-  document.addEventListener("astro:page-load", () => {
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    if (!isMobile) {
-      sal();
+<section class="page py-section">
+  <p class="statement font-display" style={{ "--words": words.length }}>
+    {
+      words.map((word, i) => (
+        <>
+          <span style={{ "--i": i }}>{word}</span>{" "}
+        </>
+      ))
     }
-  });
+  </p>
+</section>
 
-  document.addEventListener("astro:page-load", () => {
-    const emailElement = document.getElementById("email") as HTMLButtonElement;
-    emailElement.addEventListener("click", () => {
-      const email = emailElement.textContent ?? "";
-      navigator.clipboard.writeText(email).then(() => {
-        const rect = emailElement.getBoundingClientRect();
-        const x = (rect.left + rect.right) / 2;
-        const y = (rect.top + rect.bottom) / 2;
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 64px;
+    min-height: calc(100svh - 64px);
+    padding-block: clamp(20px, 5svh, 56px) clamp(24px, 4svh, 40px);
+  }
+  .intro {
+    display: grid;
+    gap: 28px;
+  }
+  .lead {
+    max-width: 12em;
+    font-size: clamp(1.75rem, 3.4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
 
-        const confettiSettings = {
-          particleCount: 20,
-          spread: 100,
-          origin: { x: x / window.innerWidth, y: y / window.innerHeight },
-        };
+  .name {
+    font-size: min(30vw, 24svh, 10rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-left: -0.05em;
+  }
+  .word {
+    display: block;
+    white-space: nowrap;
+  }
+  .slot {
+    position: absolute;
+    left: 0.1em;
+    top: 0.215em;
+    width: 0.4em;
+    overflow: visible;
+  }
 
-        confetti(confettiSettings);
-      });
-    });
-  });
-</script>
+  .statement {
+    max-width: 21em;
+    font-size: clamp(1.75rem, 4.3vw, 3.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 640px) {
+    .intro {
+      grid-template-columns: 7fr 5fr;
+    }
+    /* One line, as wide as the page. */
+    .name {
+      font-size: min((100vw - 72px) / 5.7, 12.75rem);
+      line-height: 1.12;
+    }
+    .word {
+      display: inline-block;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slot :global(path) {
+      stroke-dasharray: 130;
+      animation: write 700ms 250ms var(--ease-out) backwards;
+    }
+    @keyframes write {
+      from {
+        stroke-dashoffset: 130;
+        stroke-opacity: 0;
+      }
+      10% {
+        stroke-opacity: 1;
+      }
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .intro {
+        animation: drift auto linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90svh;
+      }
+      @keyframes drift {
+        to {
+          transform: translateY(-72px);
+        }
+      }
+
+      /* Each word turns to ink as it is read. */
+      .statement {
+        view-timeline: --statement;
+      }
+      .statement span {
+        --at: calc(22% + var(--i) / var(--words) * 34%);
+        animation: ink auto linear both;
+        animation-timeline: --statement;
+        animation-range: cover var(--at) cover calc(var(--at) + 7%);
+      }
+      @keyframes ink {
+        from {
+          opacity: 0.16;
+        }
+      }
+    }
+  }
+</style>

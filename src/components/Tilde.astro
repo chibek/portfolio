@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { TILDE_VIEWBOX, tildePath } from "@lib/tilde";
+
+type Props = HTMLAttributes<"svg">;
+---
+
+<svg viewBox={TILDE_VIEWBOX} aria-hidden="true" {...Astro.props}>
+  <path
+    d={tildePath()}
+    fill="none"
+    stroke="var(--accent)"
+    stroke-width="17"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+</svg>

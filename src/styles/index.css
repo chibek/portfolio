@@ -1,109 +1,222 @@
-@import "./theme.css";
-@import "sal.js/dist/sal.css";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /** If dvh is supported, it will take priority, otherwise will fallback to vh. */
-  --screen-safe-height: 100vh;
-  --screen-safe-height: 100dvh;
-  --screen-safe-width: 100vw;
-  --screen-safe-width: 100dvw;
-
-  --header-height: 64px;
-  --content-height: calc(var(--screen-safe-height) - var(--header-height));
-  interpolate-size: allow-keywords;
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+/* Arial, sized to take up the same room as Geist while Geist loads. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  size-adjust: 103.96%;
+  ascent-override: 88.5%;
+  descent-override: 21.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hedvig Letters Serif";
+  src: url("/fonts/HedvigLettersSerif-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hedvig Fallback";
+  src: local("Georgia");
+  size-adjust: 103.58%;
+  ascent-override: 98.47%;
+  descent-override: 30.89%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hedvig Fallback Times";
+  src: local("Times New Roman");
+  size-adjust: 114.82%;
+  ascent-override: 88.83%;
+  descent-override: 27.87%;
+  line-gap-override: 0%;
 }
 
-main {
-  counter-reset: section;
-  @apply transition-colors duration-200;
+/* Registered, so the page can fade between its two grounds. */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6eee8;
 }
-
-/* About section card enhancements */
-.about-card {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--secondary) / 0.5) 100%);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #17332d;
 }
-
-.about-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 50% at top right, hsl(var(--primary) / 0.07) 0%, transparent 100%);
-  pointer-events: none;
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #48605a;
 }
+@layer base {
+  :root {
+    /* Pine on pale sage: softer than black on white. */
+    --bg: #e6eee8;
+    --ink: #17332d;
+    --muted: #48605a;
+    --line: color-mix(in srgb, var(--ink) 16%, transparent);
+    --panel: color-mix(in srgb, #ffffff 58%, var(--bg));
+    --accent: #ff5a1f;
 
-.about-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 15%;
-  right: 15%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.5) 50%, transparent 100%);
-  pointer-events: none;
-}
+    --section: clamp(88px, 13vw, 208px);
+    --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-@media (hover: hover) {
-  .about-card:hover {
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.35),
-                0 12px 40px -4px hsl(var(--primary) / 0.1);
-    transform: translateY(-3px);
+    @apply bg-bg font-sans text-ink antialiased;
+    color-scheme: light;
+    font-size: 106.25%;
+    scroll-padding-top: 64px;
+    transition:
+      --bg 700ms ease,
+      --ink 700ms ease,
+      --muted 700ms ease;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* The ground changes with the section in view: see lib/motion.ts. */
+  [data-ground="valencia"] {
+    --bg: #f9dcc0;
+    --muted: #5b594c;
+  }
+  [data-ground="helsinki"] {
+    --bg: #cfe1ec;
+  }
+  [data-ground="remote"] {
+    --bg: #dcdaf0;
+  }
+  [data-ground="contact"] {
+    --bg: #17332d;
+    --ink: #e6eee8;
+    --muted: #a9bfb6;
+    --panel: #21443c;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+  button,
+  summary {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  /* Sections take focus after a jump, but are not controls. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+  ::selection {
+    color: #17332d;
+    background: var(--accent);
   }
 }
 
-/* Clock glow effect */
-.clock-glow {
-  text-shadow: 0 0 20px hsl(var(--primary) / 0.65),
-               0 0 40px hsl(var(--primary) / 0.35);
-  animation: clock-pulse 3s ease-in-out infinite;
-}
-
-@keyframes clock-pulse {
-  0%, 100% {
-    text-shadow: 0 0 20px hsl(var(--primary) / 0.65),
-                 0 0 40px hsl(var(--primary) / 0.35);
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page;
+    padding-inline: var(--gutter);
   }
-  50% {
-    text-shadow: 0 0 30px hsl(var(--primary) / 0.9),
-                 0 0 60px hsl(var(--primary) / 0.55);
+  @media (min-width: 640px) {
+    .page {
+      padding-inline: max(36px, var(--gutter));
+    }
+  }
+  .title {
+    @apply font-display;
+    font-size: clamp(min(2.1rem, 12vw), 4.3vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .link {
+    @apply inline-flex min-h-11 items-center;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .link:active {
+    opacity: 0.6;
+  }
+  .pill {
+    @apply inline-flex min-h-12 items-center rounded-full px-6;
+    background: var(--panel);
+    transition: transform 160ms var(--ease-out);
+  }
+  .pill.solid {
+    color: var(--bg);
+    background: var(--ink);
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover {
+      color: #17332d;
+      background: var(--accent);
+    }
+  }
+  .underlined {
+    text-decoration-color: var(--line);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .clock-glow {
-    animation: none;
-    text-shadow: none;
+/* Things settle into place as they scroll in. Set --late to stagger them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .rise {
+      animation: rise auto var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry var(--late, 0%) cover calc(26% + var(--late, 0%));
+    }
+    /* At the very end of the page there is no more scroll to finish with. */
+    .rise-last {
+      animation: rise auto var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(56px);
+      }
+    }
   }
-  .about-card {
-    transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
-}
-
-html {
-  width: var(--screen-safe-width);
-  height: auto;
-}
-
-strong {
-  @apply text-primary;
-}
-
-h2::before {
-  @apply tabular-nums;
-
-  counter-increment: section;
-  content: "0" counter(section) ". ";
-  opacity: 0.9;
-
-  margin-top: 0.1em;
-  margin-right: 0.5em;
-
-  font-size: 0.8em;
-  font-family: theme("fontFamily.neutralFace");
 }

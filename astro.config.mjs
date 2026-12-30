@@ -1,13 +1,9 @@
 // @ts-check
-import { defineConfig, envField } from "astro/config";
-
-import tailwind from "@astrojs/tailwind";
-
-import icon from "astro-icon";
+import { defineConfig } from "astro/config";
 
 import preact from "@astrojs/preact";
-
 import sitemap from "@astrojs/sitemap";
+import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
@@ -16,41 +12,9 @@ export default defineConfig({
     defaultLocale: "en",
     locales: ["es", "en"],
   },
-
-  env: {
-    schema: {
-      ENVIRONMENT: envField.enum({
-        values: ["dev", "prod"],
-        context: "client",
-        access: "public",
-        default: "dev",
-      }),
-    },
-  },
-
   integrations: [
-    tailwind(),
-    icon({
-      iconDir: "src/assets/icons",
-      svgoOptions: {
-        multipass: true,
-        plugins: [
-          {
-            name: "preset-default",
-            params: {
-              overrides: {
-                // customize default plugin options
-                inlineStyles: {
-                  onlyMatchedOnce: false,
-                },
-                // or disable plugins
-                removeDoctype: false,
-              },
-            },
-          },
-        ],
-      },
-    }),
+    // src/styles/index.css already pulls in the Tailwind layers.
+    tailwind({ applyBaseStyles: false }),
     preact(),
     sitemap(),
   ],

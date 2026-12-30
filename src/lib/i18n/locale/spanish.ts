@@ -1,303 +1,274 @@
-import { list, paragraph, strong } from "@lib/html";
-import type { SkillName } from "@lib/skill-icons";
-import type { WorkProps } from "@sections/work/Work.astro";
-
-export interface Works {
-  [key: string]: WorkProps;
-}
-export interface Skills extends Record<SkillName, string> {}
+import type { Content } from "../content";
 
 export const spanish = {
-  global: {
-    scrollToTop: "Desplazarse hacia arriba",
-  },
   meta: {
     name: "Español",
     locale: "es",
     code: "es-ES",
+    title: "Sergio Beleña, ingeniero sénior de plataforma frontend",
     description:
-      "Ingeniero Frontend Senior con más de 10 años de experiencia en desarrollo full-stack, móvil e ingeniería de plataforma",
-    title: "Sergio Beleña - Portafolio",
+      "Ingeniero sénior de plataforma frontend en MrQ. Arquitectura, componentes compartidos y testing, de Valencia a Helsinki y al trabajo en remoto.",
   },
-  skills: {
-    aws: "AWS",
-    javascript: "JavaScript",
-    typescript: "TypeScript",
-    css: "CSS",
-    php: "PHP",
-    react: "React",
-    "react-native": "React Native",
-    nextjs: "Next.js",
-    nodejs: "Node.js",
-    astro: "Astro",
-    tailwindcss: "Tailwind CSS",
-    mysql: "MySQL",
-    git: "Git",
-    docker: "Docker",
-    communication: "Comunicación",
-    "analytical thinking": "Análisis técnico",
-    teamwork: "Trabajo en equipo",
-    azure: "Azure",
-    gitlab: "GitLab",
-    jest: "Jest",
-    cypress: "Cypress",
-    redux: "Redux",
-    postgressql: "PostgreSQL",
-    express: "Express",
-    html: "HTML",
-    scrum: "Scrum",
-    adaptability: "Adaptabilidad",
-    elixir: "Elixir",
-    phoenix: "Phoenix",
-    vue: "Vue",
-    java: "Java",
-    python: "Python",
-    symfony: "Symfony",
-  } as Skills,
-  sections: {
-    hero: {
-      name: "Introducción",
-      id: "introduccion",
-      headline: `¡Hola! Soy Sergio, Ingeniero ${strong("Frontend Senior")}.`,
-      description:
-        "Ingeniero Frontend Senior con más de 10 años de experiencia en desarrollo full-stack, móvil e ingeniería de plataforma. Actualmente enfocado en arquitectura frontend, definición de estándares y mejora de la experiencia del desarrollador.",
-      copied: "¡Copiado!",
+  nav: {
+    label: "Principal",
+    home: "Volver arriba",
+    skip: "Saltar al contenido",
+    work: "Trabajo",
+    career: "Trayectoria",
+    contact: "Contacto",
+    ask: "Pregunta",
+    otherLanguage: "English",
+  },
+  hero: {
+    lead: "Construyo el frontend sobre el que construyen otros equipos.",
+    role: "Ingeniero sénior de plataforma frontend en MrQ, en remoto y con horario de Madrid.",
+    statement:
+      "Defino los estándares de arquitectura, los componentes compartidos y las prácticas de testing de tribus de producto con más de 15 ingenieros, para que compartan código y desplieguen con confianza.",
+  },
+  work: {
+    title: "Trabajo destacado",
+    items: [
+      {
+        id: "mrq",
+        company: "MrQ",
+        years: "De 2025 a hoy",
+        title: "Una plataforma frontend para muchas tribus de producto",
+        body: "Librerías de componentes compartidos, herramientas y estándares de arquitectura. Adoptar Jest, Cypress y Detox redujo los incidentes en producción.",
+        link: "Más sobre MrQ",
+      },
+      {
+        id: "relex",
+        company: "RELEX",
+        years: "De 2024 a 2025",
+        title: "Planificación de personal, de Elixir a React",
+        body: "Backend en Elixir y Phoenix, microservicios en Node.js y las aplicaciones en React y Redux.",
+        link: "Más sobre RELEX",
+      },
+      {
+        id: "blueprint",
+        company: "Blueprint Genetics",
+        years: "2023",
+        title: "Nuevos paneles genéticos, entregados a tiempo",
+        body: "Un frontend en React sobre servicios PHP y Go para el sistema Nucleus, con nuevas pruebas de integración.",
+        link: "Más sobre Blueprint Genetics",
+      },
+    ],
+  },
+  career: {
+    title: "Siete equipos, dos países y, ahora, cualquier lugar",
+    present: "hoy",
+    visit: "Visitar {company}",
+    places: {
+      valencia: {
+        name: "Valencia",
+        years: "De 2017 a 2022",
+        body: "Donde empezó todo: software financiero, después consultoría y después liderar el frontend en una startup de RR. HH.",
+      },
+      helsinki: {
+        name: "Helsinki",
+        years: "De 2022 a 2025",
+        body: "Tres empresas en menos de tres años, trabajando en todo el stack.",
+      },
+      remote: {
+        name: "Remoto",
+        years: "De 2025 a hoy",
+        body: "El mismo escritorio, más alcance: una plataforma para muchos equipos de producto.",
+      },
     },
-    technologies: {
-      title: "Stack tecnológico",
-      name: "Tecnologías",
-      id: "tecnologias",
-      frontend: "Frontend",
-      backend: "Backend",
-      softSkills: "Habilidades",
-      extraSkills: "Tecnologías extra",
-    },
-
-    experience: {
-      title: "Dónde he trabajado",
-      name: "Experiencia",
-      id: "experiencia",
-
-      showMore: "Ver más",
-      showLess: "Ver menos",
-      present: "Actualmente",
-      jobs: {
-        mrq: {
-          title: "Senior Platform Frontend",
-          company: "MrQ",
-          location: "Remoto, Reino Unido",
-          startDate: "2025-04-01",
-          skills: [
-            "react",
-            "react-native",
-            "typescript",
-            "aws",
-            "nextjs",
-            "cypress",
-            "jest",
-          ],
-          description: [
-            `En MrQ, una plataforma de entretenimiento online con sede en el Reino Unido, lidero el trabajo de plataforma frontend a través de múltiples tribus de producto. Contribuciones clave:`,
-            `${list([
-              `Definí y establecí estándares de arquitectura frontend en múltiples tribus (15+ ingenieros), mejorando la reutilización de código y la consistencia del despliegue.`,
-              `Construí y mantuve librerías de componentes compartidos y herramientas para acelerar el desarrollo entre equipos.`,
-              `Impulsé la adopción de buenas prácticas de testing con Jest, Cypress y Detox, reduciendo incidentes en producción.`,
-              `Mentoricé a ingenieros y lideré talleres entre equipos para alinear objetivos de rendimiento y buenas prácticas de frontend.`,
-            ])}`,
-          ],
-          link: "https://mrq.com/",
-        },
-        relex: {
-          title: "Consultor Fullstack",
-          company: "Relex",
-          location: "Helsinki, Finlandia",
-          startDate: "2024-01-01",
-          endDate: "2025-04-01",
-          skills: [
-            "react",
-            "typescript",
-            "elixir",
-            "azure",
-            "cypress",
-            "jest",
-            "redux",
-            "nodejs",
-            "adaptability",
-            "communication",
-          ],
-          description: [
-            `En RELEX, mantuve y mejoré el sistema de Gestión de la Fuerza Laboral (WFM). Contribuciones clave:`,
-            `${list([
-              `Construí el backend del sistema utilizando Elixir con el framework Phoenix.`,
-              `Desarrollé microservicios en NodeJS para mejorar la funcionalidad del sistema.`,
-              `Diseñé e implementé aplicaciones frontend con React y Redux para mejorar la experiencia del usuario.`,
-            ])}`,
-          ],
-          link: "https://www.relexsolutions.com/es/",
-        },
-        blueprintGenetics: {
-          title: "Consultor Fullstack",
-          company: "Blueprint Genetics",
-          location: "Helsinki, Finlandia",
-          startDate: "2023-07-01",
-          endDate: "2024-01-01",
-          skills: [
-            "react",
-            "typescript",
-            "nodejs",
-            "postgressql",
-            "aws",
-            "php",
-            "tailwindcss",
-            "jest",
-            "redux",
-            "adaptability",
-            "communication",
-            "teamwork",
-          ],
-          description: [
-            `Colaboré con Blueprint Genetics para desarrollar nuevos productos y capacidades de testing para su sistema Nucleus:`,
-            `${list([
-              `Diseñé e implementé un sistema frontend con React conectado a backends PHP y Golang.`,
-              `Introduje nuevas pruebas de integración con Robot framework y mejoré los tests unitarios de todos los componentes.`,
-              `Entregué nuevos paneles y productos a tiempo para satisfacer las necesidades del cliente.`,
-              `Aporté experiencia en planificación de releases y recomendaciones valiosas para la mejora de procesos.`,
-            ])}`,
-          ],
-          link: "https://blueprintgenetics.com/",
-        },
-        baronaInternal: {
-          title: "Consultor Fullstack",
-          company: "Barona",
-          location: "Helsinki, Finlandia",
-          startDate: "2022-08-01",
-          endDate: "2023-07-01",
-          skills: [
-            "react",
-            "typescript",
-            "nodejs",
-            "aws",
-            "nextjs",
-            "scrum",
-            "teamwork",
-          ],
-          description: [
-            `Lideré un proyecto de desarrollo full-stack como contacto principal, usando NodeJs, React y AWS en un entorno de producción de alta velocidad:`,
-            `${list([
-              `Creé APIs RESTful privadas con Koa.js y TypeScript para consolidar datos de servicios de formación de varias fuentes.`,
-              `Garanticé una comunicación fluida entre frontend y backend, probando exhaustivamente las funcionalidades con Vitest.`,
-              `Apliqué metodologías Scrum para producir una aplicación funcional y bien documentada bajo un plazo estricto.`,
-              `El cliente reconoció la excelente comunicación y el cumplimiento de los objetivos del proyecto.`,
-            ])}`,
-          ],
-          link: "https://baronanordic.com/",
-        },
-        sesame: {
-          title: "Desarrollador Frontend",
-          company: "Sesame",
-          location: "Valencia, España",
-          startDate: "2021-01-01",
-          endDate: "2022-08-01",
-          skills: [
-            "typescript",
-            "vue",
-            "php",
-            "jest",
-            "cypress",
-            "symfony",
-            "teamwork",
-            "analytical thinking",
-          ],
-          description: [
-            `Lideré el desarrollo frontend en un entorno de startup de RRHH de ritmo rápido. Contribuciones clave:`,
-            `${list([
-              `Optimicé la arquitectura frontend para mejorar la eficiencia del desarrollo y el rendimiento de la aplicación.`,
-              `Desarrollé componentes reutilizables personalizados con el equipo de diseño para mejorar la consistencia y la experiencia de usuario.`,
-              `Construí APIs RESTful con Node.js, Express.js y ElasticSearch para mejorar la comunicación frontend-backend.`,
-              `Garanticé la fiabilidad de la aplicación mediante pruebas exhaustivas con Jest y Cypress.`,
-              `Participé en reuniones con clientes para comunicar el progreso del proyecto y recopilar feedback para mejoras continuas.`,
-            ])}`,
-          ],
-          link: "https://www.sesametime.com/",
-        },
-        sngular: {
-          title: "Desarrollador Frontend",
-          company: "Sngular",
-          location: "Valencia, España",
-          startDate: "2020-01-01",
-          endDate: "2021-01-01",
-          skills: ["react", "java", "scrum", "teamwork", "analytical thinking"],
-          description: [
-            `Trabajé en múltiples proyectos en una consultora de transformación digital, aportando soporte PMO y de desarrollo:`,
-            `${list([
-              `Mentoricé a miembros junior del equipo y actué como scrum master, fomentando la colaboración dentro del equipo.`,
-              `Optimicé la arquitectura frontend para mejorar la eficiencia del desarrollo y el rendimiento de la aplicación.`,
-              `Gestioné múltiples aplicaciones simultáneamente, priorizando tareas para distintos equipos y participando activamente en reuniones con clientes.`,
-            ])}`,
-          ],
-          link: "https://www.sngular.com/",
-        },
-        pfs: {
-          title: "Desarrollador Full-stack",
-          company: "PFS",
-          location: "Valencia, España",
-          startDate: "2017-07-01",
-          endDate: "2020-02-01",
-          skills: ["react", "java", "python", "nodejs"],
-          description: [
-            `Desarrollé soluciones de software para el sector de servicios financieros. Responsabilidades clave:`,
-            `${list([
-              `Colaboré con clientes para entender los requisitos y proponer soluciones de arquitectura.`,
-              `Resolví desafíos de big data utilizando Java y OracleDB.`,
-              `Gestioné múltiples aplicaciones simultáneamente, priorizando tareas para distintos equipos.`,
-            ])}`,
-          ],
-          link: "https://www.pfsgrupo.com/",
-        },
-      } as Works,
-    },
-    about: {
-      title: "Sobre mí",
-      name: "Sobre mí",
-      id: "sobre-mi",
-      sections: {
-        atWork: {
-          title: "En el trabajo",
-          description: [
-            `${paragraph("Con más de 10 años de experiencia programando, aporto una gran atención al detalle y una ética de trabajo comprometida en cada proyecto. Soy hábil colaborando en equipo, pero también me desenvuelvo bien trabajando de forma independiente.")}`,
-            `${paragraph("Disfruto colaborando y apoyando a los compañeros, y de forma natural asumo roles de liderazgo cuando es necesario, guiando los proyectos hacia adelante mientras fomento un ambiente positivo y productivo. Mi objetivo es crear soluciones que beneficien al equipo y fomenten el crecimiento de todos.")}`,
-          ],
-          laptopImage: "Portatil",
-          codeImage: "Imagen de código",
-        },
-        personal: {
-          title: "Mi lado personal",
-          description: [
-            `${paragraph("Personalmente, adoro mi trabajo y siempre me ha gustado aprender y sentir que estoy mejorando. Siempre intento estar al día con las nuevas tecnologías.")}`,
-            `${paragraph("Algunas cosas que me gustan aparte de la programación son: jugar a videojuegos, leer libros, jugar al pádel y disfrutar de la vida.")}`,
-          ],
-          handShakingImage: "Mano saludando",
-          burgerImage: "Hamburguesa",
-          programmerImage: "Programador",
-          sportImage: "Deporte",
-        },
-        education: {
-          title: "Educación",
-          description: [
-            "Título de Técnico Superior, donde adquirí una comprensión integral de los aspectos teóricos y prácticos de mi campo.",
-            "También estoy comprometido con el aprendizaje continuo, dedicando tiempo cada día para mejorar mis habilidades y mantenerme actualizado con los últimos avances en el campo.",
-          ],
-          graduationImage: "Graduacion",
-        },
-        location: {
-          title: `Ubicación`,
-          houseImage: "Casa",
-        },
+    jobs: {
+      pfs: {
+        role: "Desarrollador full-stack",
+        summary: "Software para el sector de servicios financieros.",
+        points: [
+          "Trabajé con clientes para entender los requisitos y proponer arquitecturas.",
+          "Resolví problemas de big data con Java y OracleDB.",
+          "Llevé varias aplicaciones a la vez, priorizando tareas para distintos equipos.",
+        ],
+      },
+      sngular: {
+        role: "Desarrollador frontend",
+        summary:
+          "Varios proyectos en una consultora de transformación digital.",
+        points: [
+          "Mentoricé a desarrolladores júnior y actué como scrum master del equipo de producto.",
+          "Simplifiqué la arquitectura frontend para acelerar el desarrollo y la aplicación.",
+          "Prioricé tareas entre aplicaciones y participé en reuniones con clientes.",
+        ],
+      },
+      sesame: {
+        role: "Desarrollador frontend",
+        summary: "Lideré el desarrollo frontend en una startup de RR. HH.",
+        points: [
+          "Construí componentes reutilizables con el equipo de diseño.",
+          "Simplifiqué la arquitectura frontend para acelerar el desarrollo y la aplicación.",
+          "Construí APIs REST con Node.js, Express y Elasticsearch.",
+          "Cubrí la aplicación con pruebas en Jest y Cypress.",
+        ],
+      },
+      barona: {
+        role: "Consultor full-stack",
+        summary:
+          "Lideré un proyecto full-stack como contacto principal del cliente.",
+        points: [
+          "Creé APIs REST privadas con Koa y TypeScript que reúnen datos de formación de varias fuentes.",
+          "Probé las funcionalidades de frontend y backend con Vitest.",
+          "Entregué una aplicación documentada con un plazo ajustado.",
+        ],
+      },
+      blueprint: {
+        role: "Consultor full-stack",
+        summary: "Nuevos productos y paneles para el sistema Nucleus.",
+        points: [
+          "Diseñé y construí un frontend en React sobre backends en PHP y Go.",
+          "Introduje pruebas de integración con Robot Framework y mejoré las unitarias.",
+          "Entregué nuevos paneles y productos a tiempo.",
+          "Asesoré en la planificación de releases y los procesos.",
+        ],
+      },
+      relex: {
+        role: "Consultor full-stack",
+        summary:
+          "Mantuve y amplié el sistema de gestión de personal (Workforce Management).",
+        points: [
+          "Construí funcionalidades de backend en Elixir con Phoenix.",
+          "Desarrollé microservicios en Node.js.",
+          "Diseñé y construí aplicaciones frontend en React y Redux.",
+        ],
+      },
+      mrq: {
+        role: "Ingeniero sénior de plataforma frontend",
+        summary:
+          "Plataforma frontend para varias tribus de producto en una empresa británica de entretenimiento online.",
+        points: [
+          "Definí estándares de arquitectura frontend en tribus con más de 15 ingenieros, mejorando la reutilización de código y la consistencia de los despliegues.",
+          "Construyo y mantengo librerías de componentes compartidos y herramientas.",
+          "Impulsé la adopción de testing con Jest, Cypress y Detox, reduciendo incidentes en producción.",
+          "Mentorizo a ingenieros y doy talleres entre equipos sobre rendimiento y prácticas de frontend.",
+        ],
       },
     },
   },
-  footer: {
-    builtWith: "Construido con ❤️ por",
-    using: "utilizando",
+  contact: {
+    title: "Escríbeme",
+    copy: "Copiar email",
+    copied: "Copiado",
   },
-} as const;
+  ask: {
+    title: "Busca o pregunta sobre Sergio",
+    placeholder: "Pregunta sobre mi trabajo",
+    close: "Cerrar",
+    source: "Enséñamelo",
+    note: "He escrito estas respuestas a partir de mi CV. Ninguna IA adivina.",
+    empty:
+      "Eso no está en mi CV, así que no me lo invento. Pregúntame directamente:",
+    emptyLink: "Escríbeme",
+    groups: {
+      questions: "Preguntas",
+      go: "Ir a",
+    },
+    keywords: {
+      go: "ir abrir ver seccion enlace",
+    },
+    stopWords:
+      "el la los las un una unos unas de del en a al y o con por para que cual cuales quien como cuando donde es son eres fue ha has he tu tus tienes haces hecho sobre me mi te se lo sergio trabajo trabajas trabajado algun alguna puedes",
+    answers: [
+      {
+        id: "mrq",
+        question: "¿Qué haces en MrQ?",
+        answer:
+          "Lidero la plataforma frontend para varias tribus de producto: estándares de arquitectura, librerías de componentes compartidos, testing con Jest, Cypress y Detox, y mentoría.",
+        keywords:
+          "mrq ahora actual actualmente hoy puesto rol plataforma arquitectura remoto",
+        href: "#mrq",
+      },
+      {
+        id: "backend",
+        question: "¿Has trabajado en backend?",
+        answer:
+          "Sí. Elixir y Phoenix en RELEX, Node.js y Koa en Barona, y Java con OracleDB en PFS.",
+        keywords:
+          "backend back fullstack full stack servidor api apis base datos elixir phoenix node nodejs koa java python php go golang oracle postgresql sql relex barona pfs",
+        href: "#helsinki",
+      },
+      {
+        id: "mobile",
+        question: "¿Haces desarrollo móvil?",
+        answer:
+          "Sí. React Native es parte de mi trabajo actual en MrQ, con pruebas en Detox.",
+        keywords: "movil moviles native react app apps ios android detox",
+        href: "#mrq",
+      },
+      {
+        id: "testing",
+        question: "¿Cómo enfocas el testing?",
+        answer:
+          "En MrQ impulsé la adopción de Jest, Cypress y Detox, lo que redujo los incidentes en producción. Antes: Robot Framework en Blueprint Genetics, Vitest en Barona, y Jest y Cypress en Sesame.",
+        keywords:
+          "test tests testing pruebas calidad qa jest cypress detox vitest robot fiabilidad incidentes",
+        href: "#mrq",
+      },
+      {
+        id: "design-systems",
+        question: "¿Has creado componentes compartidos?",
+        answer:
+          "Sí. Librerías de componentes y herramientas en MrQ, y componentes reutilizables con el equipo de diseño en Sesame.",
+        keywords:
+          "sistema sistemas diseno componente componentes libreria librerias ui tokens css sesame compartidos reutilizables",
+        href: "#work",
+      },
+      {
+        id: "leadership",
+        question: "¿Has liderado o mentorizado a gente?",
+        answer:
+          "En MrQ mentorizo a ingenieros y doy talleres entre equipos. En Barona lideré un proyecto como contacto principal del cliente, y en Sngular mentoricé a júniors y actué como scrum master.",
+        keywords:
+          "liderar liderazgo lider liderado mentor mentoria mentorizado gestion gestionar equipo equipos scrum personas talleres junior sngular",
+        href: "#mrq",
+      },
+      {
+        id: "stack",
+        question: "¿Cuál es tu stack principal?",
+        answer:
+          "React, TypeScript, Next.js y React Native, sobre AWS. También he trabajado en producción con Vue, Elixir, Node.js, PHP y Java.",
+        keywords:
+          "stack tecnologia tecnologias herramientas lenguaje lenguajes framework frameworks habilidades react typescript javascript nextjs next vue aws astro frontend",
+        href: "#career",
+      },
+      {
+        id: "countries",
+        question: "¿En qué países has trabajado?",
+        answer:
+          "En España y Finlandia, y ahora en remoto para una empresa británica. Sigo el horario de Madrid.",
+        keywords:
+          "pais paises ubicacion vives ciudad espana valencia finlandia helsinki reino unido remoto horario zona horaria madrid",
+        href: "#career",
+      },
+      {
+        id: "experience",
+        question: "¿Cuánto tiempo llevas en esto?",
+        answer:
+          "Profesionalmente desde julio de 2017, en siete empresas: PFS, Sngular, Sesame, Barona, Blueprint Genetics, RELEX y MrQ.",
+        keywords:
+          "anos tiempo experiencia senior desde empezaste trayectoria carrera historia empresas empresa cv curriculum",
+        href: "#career",
+      },
+      {
+        id: "education",
+        question: "¿Qué estudiaste?",
+        answer:
+          "Un título de Técnico Superior. Desde entonces sigo aprendiendo un poco cada día.",
+        keywords:
+          "estudiar estudiaste estudios educacion carrera universidad titulo formacion aprender",
+        href: "#contact",
+      },
+      {
+        id: "hobbies",
+        question: "¿Qué haces fuera del trabajo?",
+        answer: "Videojuegos, libros y pádel.",
+        keywords:
+          "fuera hobby hobbies aficiones ocio personal vida intereses juegos videojuegos libros leer deporte padel",
+        href: "#contact",
+      },
+    ],
+  },
+} as const satisfies Content;

@@ -1,0 +1,82 @@
+---
+import Tilde from "@components/Tilde.astro";
+import { DEFAULT_LOCALE, getLocaleRoute } from "@lib/i18n";
+
+const { translations, locale } = Astro.locals;
+const t = translations.nav;
+const otherLocale = locale === DEFAULT_LOCALE ? "es" : DEFAULT_LOCALE;
+---
+
+<a
+  href="#main"
+  class="sr-only z-50 bg-ink text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-5 focus:py-3"
+  >{t.skip}</a
+>
+<header class="header">
+  <div class="page flex min-h-16 flex-wrap items-center gap-x-5 sm:gap-x-8">
+    <a href="#top" aria-label={t.home} class="mr-auto flex h-11 items-center">
+      <Tilde data-mark class="mark" />
+    </a>
+    <nav aria-label={t.label} class="hidden gap-8 sm:flex">
+      <a href="#work" class="link">{t.work}</a>
+      <a href="#career" class="link">{t.career}</a>
+      <a href="#contact" class="link">{t.contact}</a>
+    </nav>
+    <a
+      href={getLocaleRoute(otherLocale, "")}
+      lang={otherLocale}
+      hreflang={otherLocale}
+      class="link"
+    >
+      {t.otherLanguage}
+    </a>
+    <button
+      type="button"
+      data-open-ask
+      aria-keyshortcuts="Meta+K Control+K"
+      aria-haspopup="dialog"
+      class="pill !min-h-10 !px-5"
+    >
+      {t.ask}
+      <kbd class="keys" aria-hidden="true">⌘K</kbd>
+    </button>
+    <script is:inline>
+      // Everyone but Apple users presses Ctrl. Inline, so the button never resizes.
+      if (!/Mac|iPhone|iPad/.test(navigator.userAgent))
+        document.querySelector(".keys").textContent = "Ctrl K";
+    </script>
+  </div>
+</header>
+
+<style>
+  .keys {
+    display: none;
+    margin-left: 10px;
+    font: inherit;
+    font-size: 0.85em;
+    opacity: 0.75;
+  }
+  /* Only where there is likely to be a keyboard. */
+  @media (hover: hover) and (pointer: fine) {
+    .keys {
+      display: inline;
+    }
+  }
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding-top: env(safe-area-inset-top);
+    background: var(--bg);
+  }
+  .mark {
+    width: 40px;
+    transform-origin: 0 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+  /* The name has the tilde until the page scrolls: see lib/motion.ts. */
+  :global(.motion) .mark {
+    visibility: hidden;
+  }
+</style>

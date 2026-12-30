@@ -1,12 +1,7 @@
 ---
 import "@styles/index.css";
-import "tippy.js/dist/tippy.css";
-import "tippy.js/animations/scale.css";
-import { ENVIRONMENT } from "astro:env/client";
-import { ClientRouter } from "astro:transitions";
-import Header from "@components/header/Header.astro";
-import { cn } from "@lib/utils";
-import ThemeManager from "../components/theme/ThemeManager.astro";
+import { getAbsoluteLocaleUrl } from "astro:i18n";
+import { SUPPORTED_LOCALES } from "@lib/i18n";
 
 interface Props {
   title: string;
@@ -15,102 +10,60 @@ interface Props {
 
 const { title, description } = Astro.props;
 const { locale } = Astro.locals;
+const url = getAbsoluteLocaleUrl(locale);
 ---
 
 <!doctype html>
-<html lang={locale} class="overflow-x-hidden font-geist">
+<html lang={locale} id="top">
   <head>
     <meta charset="UTF-8" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <meta name="description" content={description} />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#e6eee8" />
     <title>{title}</title>
-    <ClientRouter />
-    <ThemeManager defaultTheme="auto" />
-    <script>
-      import tippy from "tippy.js";
-
-      document.addEventListener("astro:page-load", () => {
-        tippy("[data-tippy-content]", {
-          arrow: false,
-          animation: "scale",
-          duration: [250, null],
-        });
-      });
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {
+      SUPPORTED_LOCALES.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={code}
+          href={getAbsoluteLocaleUrl(code)}
+        />
+      ))
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script is:inline>
+      // Before first paint, so nothing that moves flashes in place first.
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches)
+        document.documentElement.classList.add("motion");
     </script>
+    <link
+      rel="preload"
+      href="/fonts/Geist-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/HedvigLettersSerif-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
-  <body
-    class={cn("overflow-x-hidden overflow-y-scroll antialiased relative", {
-      "debug-screens": ENVIRONMENT === "dev",
-    })}
-  >
-    <Header class="fixed inset-0 top-0 z-20" />
+  <body>
     <slot />
   </body>
 </html>
-
-<script type="module">
-  function updatePageLinks(entry) {
-    const documentLinks = document.querySelectorAll("a[href^='#']");
-    for (const link of documentLinks) {
-      const [, target] = link.href.split("#");
-      link.classList.toggle("active", target === entry?.target.id);
-    }
-  }
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section[id]");
-    let lastVisibleSection;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const newLast = entries.findLast((entry) => entry.isIntersecting);
-        // If there's a new section in view, update the corresponding links.
-        if (newLast !== undefined && lastVisibleSection !== newLast) {
-          lastVisibleSection = newLast;
-          updatePageLinks(lastVisibleSection);
-        }
-      },
-      {
-        threshold: 0.3,
-      }
-    );
-
-    for (const section of sections) {
-      observer.observe(section);
-    }
-  });
-</script>
-<style is:global>
-  @font-face {
-    font-family: "Geist";
-    src: url("/fonts/Geist-Bold.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "Geist";
-    src: url("/fonts/Geist-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "Geist";
-    src: url("/fonts/Geist-SemiBold.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "NeutralFace";
-    src: url("/fonts/NeutralFace-Bold.otf") format("opentype");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-</style>
