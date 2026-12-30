@@ -1,6 +1,6 @@
 import type { TargetedKeyboardEvent } from "preact";
 import { useEffect, useId, useMemo, useRef, useState } from "preact/hooks";
-import { type Answer, rank, type Searchable } from "@lib/ask";
+import { type Answer, MAX_QUESTION, rank, type Searchable } from "@lib/ask";
 import type { Content } from "@lib/i18n/content";
 import styles from "./AskPalette.module.css";
 
@@ -18,7 +18,14 @@ interface Props {
 type Item = Searchable & { id: string } & (
     | { kind: "questions"; answer: Answer }
     | { kind: "go"; href: string }
+    | { kind: "ai" }
   );
+
+interface AiReply {
+  question: string;
+  status: "thinking" | "done" | "error";
+  answer?: string;
+}
 
 const GROUPS = ["questions", "go"] as const;
 
@@ -42,6 +49,18 @@ function buildItems({ text, links }: Props): Item[] {
   ];
 }
 
+async function askAi(question: string, signal: AbortSignal) {
+  const response = await fetch("/api/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question }),
+    signal,
+  });
+  if (!response.ok) throw new Error(`Ask failed: ${response.status}`);
+  const { answer } = (await response.json()) as { answer: string };
+  return answer;
+}
+
 export default function AskPalette(props: Props) {
   const { text, email } = props;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -50,6 +69,9 @@ export default function AskPalette(props: Props) {
   const baseId = useId();
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [reply, setReply] = useState<AiReply | null>(null);
+  const request = useRef<AbortController>();
+  const question = query.trim();
 
   const items = useMemo(() => buildItems(props), [props]);
   const results = useMemo(() => {
@@ -59,12 +81,33 @@ export default function AskPalette(props: Props) {
     const order = [...GROUPS].sort(
       (a, b) => Number(b === first) - Number(a === first),
     );
-    return order.flatMap((kind) => ranked.filter((i) => i.kind === kind));
-  }, [items, query, text.stopWords]);
+    const found = order.flatMap((kind) =>
+      ranked.filter((i) => i.kind === kind),
+    );
+    if (!question) return found;
+    const ai: Item = {
+      kind: "ai",
+      id: "ai",
+      title: `${text.ai.ask}: ${question}`,
+      keywords: "",
+    };
+    return [ai, ...found];
+  }, [items, query, question, text]);
 
-  const active = results.find(({ id }) => id === activeId) ?? results[0];
+  // Enter sends a whole question to the AI, but opens the match for a keyword.
+  const isQuestion = /\?|\S+\s+\S+\s+\S/.test(question);
+  const active =
+    results.find(({ id }) => id === activeId) ||
+    (!isQuestion && results.find(({ kind }) => kind !== "ai")) ||
+    results[0];
   // `results` is already in group order.
   const groups = [...new Set(results.map(({ kind }) => kind))];
+  // Until the AI is asked, its option shows the closest answer I wrote.
+  const isAi = active.kind === "ai";
+  const aiReply = isAi && reply?.question === question ? reply : null;
+  const written = isAi
+    ? results.find((item) => item.kind === "questions")
+    : active;
   const optionId = (id: string) => `${baseId}-${id}`;
 
   useEffect(() => {
@@ -112,7 +155,27 @@ export default function AskPalette(props: Props) {
     window.location.href = href;
   };
 
+  const ask = async () => {
+    if (reply?.question === question && reply.status !== "error") return;
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    setReply({ question, status: "thinking" });
+    const timer = setTimeout(() => controller.abort(), 20_000);
+    let next: AiReply;
+    try {
+      const answer = await askAi(question, controller.signal);
+      next = { question, status: "done", answer };
+    } catch {
+      next = { question, status: "error" };
+    }
+    clearTimeout(timer);
+    // Unless a newer question took over.
+    if (request.current === controller) setReply(next);
+  };
+
   const run = (item: Item) => {
+    if (item.kind === "ai") ask();
     if (item.kind === "questions") go(item.answer.href);
     if (item.kind === "go") go(item.href);
   };
@@ -157,6 +220,7 @@ export default function AskPalette(props: Props) {
             spellcheck={false}
             enterkeyhint="go"
             placeholder={text.placeholder}
+            maxLength={MAX_QUESTION}
             value={query}
             onInput={(event) => {
               setQuery(event.currentTarget.value);
@@ -176,24 +240,33 @@ export default function AskPalette(props: Props) {
         <div
           class={styles.answer}
           aria-live="polite"
-          data-quiet={active && active.kind !== "questions" ? "" : undefined}
+          data-quiet={active.kind === "go" ? "" : undefined}
         >
-          {active?.kind === "questions" && (
+          {aiReply?.status === "thinking" && (
+            <p class={styles.thinking}>{text.ai.thinking}</p>
+          )}
+          {aiReply?.status === "done" && (
             <>
-              <p class={styles.question}>{active.title}</p>
-              <p>{active.answer.answer}</p>
+              <p class={styles.label}>{text.ai.label}</p>
+              <p>{aiReply.answer}</p>
+            </>
+          )}
+          {!aiReply && written?.kind === "questions" && (
+            <>
+              <p class={styles.question}>{written.title}</p>
+              <p>{written.answer.answer}</p>
               <button
                 type="button"
                 class={styles.source}
-                onClick={() => run(active)}
+                onClick={() => run(written)}
               >
                 {text.source}
               </button>
             </>
           )}
-          {!active && (
+          {(aiReply?.status === "error" || (!aiReply && !written)) && (
             <p>
-              {text.empty}{" "}
+              {aiReply ? text.ai.error : text.empty}{" "}
               <a class={styles.source} href={`mailto:${email}`}>
                 {text.emptyLink}
               </a>

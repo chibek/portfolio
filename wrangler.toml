@@ -1,0 +1,8 @@
+# Cloudflare Pages reads its settings from here, not from the dashboard.
+name = "sergio-belena"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+# Workers AI answers the questions in Ask: see functions/api/ask.ts.
+[ai]
+binding = "AI"

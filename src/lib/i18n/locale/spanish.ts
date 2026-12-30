@@ -158,11 +158,17 @@ export const spanish = {
     placeholder: "Pregunta sobre mi trabajo",
     close: "Cerrar",
     source: "Enséñamelo",
-    note: "He escrito estas respuestas a partir de mi CV. Ninguna IA adivina.",
-    empty:
-      "Eso no está en mi CV, así que no me lo invento. Pregúntame directamente:",
+    note: "He escrito las respuestas sugeridas. Las de la IA usan solo mi CV, se generan en Cloudflare y pueden fallar.",
+    empty: "No he escrito una respuesta para eso. Pregunta a la IA, o a mí:",
     emptyLink: "Escríbeme",
+    ai: {
+      ask: "Pregunta a la IA",
+      thinking: "Leyendo mi CV…",
+      label: "Respuesta de la IA",
+      error: "La IA no puede responder ahora. Pregúntame directamente:",
+    },
     groups: {
+      ai: "IA",
       questions: "Preguntas",
       go: "Ir a",
     },

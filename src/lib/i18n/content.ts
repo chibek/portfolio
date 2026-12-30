@@ -52,7 +52,14 @@ export interface Content {
     note: string;
     empty: string;
     emptyLink: string;
-    groups: { questions: string; go: string };
+    ai: {
+      /** The option that sends the question. */
+      ask: string;
+      thinking: string;
+      label: string;
+      error: string;
+    };
+    groups: { ai: string; questions: string; go: string };
     keywords: { go: string };
     stopWords: string;
     answers: readonly Answer[];

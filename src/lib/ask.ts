@@ -1,3 +1,6 @@
+/** The longest question the AI is sent. */
+export const MAX_QUESTION = 300;
+
 export interface Answer {
   id: string;
   question: string;

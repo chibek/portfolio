@@ -59,6 +59,14 @@
   margin-bottom: 4px;
   font-weight: 400;
 }
+.label,
+.thinking {
+  color: var(--muted);
+}
+.label {
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
 .source {
   min-height: 32px;
   margin-top: 6px;
@@ -84,6 +92,7 @@
   min-height: 44px;
   padding: 8px 12px;
   cursor: pointer;
+  overflow-wrap: anywhere;
   border-radius: 8px;
 }
 .option[aria-selected="true"] {
